@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Download</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 60px 15px;
+    background: #f5f6fa;
+}
+.box {
+    max-width: 420px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+}
+button {
+    background: #1769e0;
+    color: white;
+    border: 0;
+    padding: 13px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+}
+a { color: #1769e0; }
+#fallback { display: none; }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>PDF Download</h2>
+    <p id="status">Please wait, your download is starting...</p>
+
+    <div id="fallback">
+        <p>Download did not start?</p>
+        <a id="viewLink" href="#" target="_blank">
+            <button>Open PDF</button>
+        </a>
+    </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const fileId = params.get("id");
+
+if (fileId) {
+    const downloadURL =
+      "https://drive.google.com/uc?export=download&id=" +
+      encodeURIComponent(fileId);
+
+    const viewURL =
+      "https://drive.google.com/file/d/" +
+      encodeURIComponent(fileId) + "/view";
+
+    document.getElementById("viewLink").href = viewURL;
+
+    const link = document.createElement("a");
+    link.href = downloadURL;
+    link.target = "_blank";
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => {
+        document.getElementById("status").innerText =
+          "If the download did not start, use the button below.";
+        document.getElementById("fallback").style.display = "block";
+    }, 3000);
+
+} else {
+    document.getElementById("status").innerText =
+      "Invalid PDF link. File ID is missing.";
+}
+</script>
+
+</body>
+</html>
